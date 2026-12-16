@@ -1,0 +1,16 @@
+{
+  "name": "software-testing-lab9",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node app/server.js",
+    "test:api": "start-server-and-test start http-get://localhost:3000 api:run",
+    "api:run": "newman run tests/api/registration.postman_collection.json",
+    "test:ui": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "newman": "^6.2.3",
+    "start-server-and-test": "^3.0.13"
+  }
+}

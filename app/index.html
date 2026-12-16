@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo Shop</title></head>
+<body>
+<h1>Demo Shop</h1>
+<p>Cart count: <span data-testid="cart-count">0</span></p>
+<button id="add">Add Notebook to cart</button>
+<h2 id="h">Cart</h2>
+<ul aria-labelledby="h"></ul>
+<script>
+document.getElementById('add').onclick = () => {
+  const list = document.querySelector('ul');
+  const li = document.createElement('li');
+  li.textContent = 'Notebook';
+  list.appendChild(li);
+  document.querySelector('[data-testid="cart-count"]').textContent = list.children.length;
+};
+</script>
+</body></html>

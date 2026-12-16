@@ -1,0 +1,304 @@
+{
+  "info": {
+    "name": "Registration rules",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC01 non-final 11 rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"accepted is false\", () => pm.expect(pm.response.json().accepted).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC02 non-final 12 accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":12,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC03 non-final 13 accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":13,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC04 non-final 17 accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":17,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC05 non-final 18 accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":18,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC06 non-final 19 rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":19,\"finalSemester\":false,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"accepted is false\", () => pm.expect(pm.response.json().accepted).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC07 non-final 11 with approval rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":false,\"advisorApproval\":true}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"accepted is false\", () => pm.expect(pm.response.json().accepted).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC08 final 11 with approval accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":true,\"advisorApproval\":true}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC09 final 11 without approval rejected",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":11,\"finalSemester\":true,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));",
+              "pm.test(\"accepted is false\", () => pm.expect(pm.response.json().accepted).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "TC10 final 12 without approval accepted",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"creditHours\":12,\"finalSemester\":true,\"advisorApproval\":false}"
+        },
+        "url": "{{baseUrl}}/api/register"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"accepted is true\", () => pm.expect(pm.response.json().accepted).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
