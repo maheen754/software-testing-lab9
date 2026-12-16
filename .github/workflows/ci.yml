@@ -1,4 +1,4 @@
-name: Software Testing Lab9
+name: Software Testing Lab9 CI
 on:
   push:
   pull_request:
